@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #09090B;
+  --color-graphite: #18181B;
+  --color-surface: #F8F7FA;
+  --color-card: #FFFFFF;
+  --color-nerva: #FF4DA6;
+  --color-nerva-soft: #FFE4F2;
+  --color-nerva-muted: #FF7FBF;
+  --color-signal: #EF4444;
+  --color-warning: #F59E0B;
+  --color-healthy: #10B981;
+  --color-calm: #3B82F6;
+  --color-muted: #71717A;
+  --color-border: #E4E4E7;
+  --color-border-soft: #F4F4F5;
+  --font-sans: "Instrument Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 16px rgba(9, 9, 11, 0.04);
+  --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.05), 0 8px 24px rgba(9, 9, 11, 0.04);
+  --shadow-elevated: 0 8px 32px rgba(9, 9, 11, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body {
+  font-family: "DM Sans", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 999px;
+}
+
+@keyframes pulse-line {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.35s ease-out both;
+}
+
+.animate-toast {
+  animation: toast-in 0.3s ease-out both;
+}
+
+.neural-grid {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 77, 166, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(59, 130, 246, 0.04) 0%, transparent 35%),
+    linear-gradient(180deg, #ffffff 0%, #f8f7fa 100%);
+}
