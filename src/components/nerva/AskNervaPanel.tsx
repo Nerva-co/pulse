@@ -4,9 +4,10 @@ import { Card } from '@/components/ui/Card'
 import { suggestedQuestions, nervaAnswers } from '@/data/mockData'
 import type { ChatMessage } from '@/types'
 import { useApp } from '@/context/AppContext'
-import { Brain, Send, Sparkles } from 'lucide-react'
+import { Send, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useNavigate } from 'react-router-dom'
+import { NeuralMark } from '@/components/nerva/NeuralMark'
 
 export function AskNervaPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -14,7 +15,7 @@ export function AskNervaPanel() {
       id: 'welcome',
       role: 'assistant',
       content:
-        'I am Nerva Brain — your financial reasoning layer for MARABCO.\n\nAsk about cash, close blockers, VAT risk, collections, or what management should focus on this week.',
+        'Nerva Brain is online for MARABCO.\n\nI reason over financial events, close state, and business signals. Ask about cash, blockers, VAT risk, collections, or what management should focus on this week.',
     },
   ])
   const [input, setInput] = useState('')
@@ -70,15 +71,17 @@ export function AskNervaPanel() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
-      <Card className="flex min-h-[560px] flex-col overflow-hidden">
+    <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+      <Card className="flex min-h-[580px] flex-col overflow-hidden">
         <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-nerva/10">
-            <Brain className="h-4 w-4 text-nerva" />
-          </div>
+          <NeuralMark size="sm" glowing />
           <div>
-            <h3 className="text-sm font-semibold text-ink">Nerva Brain</h3>
-            <p className="text-xs text-muted">Financial reasoning · {client.name} · July 2026</p>
+            <h3 className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+              Nerva Brain
+            </h3>
+            <p className="text-[12px] text-muted">
+              Reasoning layer · {client.name} · July 2026
+            </p>
           </div>
         </div>
 
@@ -90,15 +93,15 @@ export function AskNervaPanel() {
             >
               <div
                 className={cn(
-                  'max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap',
+                  'max-w-[88%] rounded-[20px] px-4 py-3.5 text-[13.5px] leading-relaxed whitespace-pre-wrap',
                   m.role === 'user'
                     ? 'bg-ink text-white'
-                    : 'border border-border bg-surface text-ink',
+                    : 'border border-border bg-surface/80 text-ink',
                 )}
               >
                 {m.content}
                 {m.actions && m.actions.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3.5 flex flex-wrap gap-2">
                     {m.actions.map((a) => (
                       <Button
                         key={a.label}
@@ -117,7 +120,7 @@ export function AskNervaPanel() {
           {thinking && (
             <div className="flex items-center gap-2 text-sm text-muted">
               <Sparkles className="h-4 w-4 animate-pulse text-nerva" />
-              Nerva is analyzing financial signals…
+              Analyzing financial signals…
             </div>
           )}
           <div ref={bottomRef} />
@@ -134,17 +137,17 @@ export function AskNervaPanel() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about cash, close, VAT, collections…"
-            className="h-11 flex-1 rounded-xl border border-border bg-surface px-4 text-sm outline-none focus:border-nerva/40 focus:ring-2 focus:ring-nerva/10"
+            className="h-11 flex-1 rounded-full border border-border bg-surface px-4 text-sm outline-none transition-shadow focus:border-nerva/30 focus:ring-2 focus:ring-nerva/10"
           />
-          <Button type="submit" disabled={!input.trim() || thinking}>
-            <Send className="h-4 w-4" />
+          <Button type="submit" disabled={!input.trim() || thinking} className="!rounded-full !px-4">
+            <Send className="h-4 w-4" strokeWidth={1.75} />
           </Button>
         </form>
       </Card>
 
       <div className="space-y-4">
-        <Card className="p-4">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
+        <Card className="p-5">
+          <p className="mb-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
             Suggested questions
           </p>
           <div className="space-y-2">
@@ -152,7 +155,7 @@ export function AskNervaPanel() {
               <button
                 key={q}
                 onClick={() => ask(q)}
-                className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-left text-xs leading-relaxed text-ink transition-colors hover:border-nerva/30 hover:bg-nerva-soft/40 cursor-pointer"
+                className="w-full rounded-2xl border border-border bg-card px-3.5 py-3 text-left text-[12.5px] leading-relaxed text-ink transition-all hover:border-nerva/25 hover:bg-nerva-soft cursor-pointer"
               >
                 {q}
               </button>
@@ -160,11 +163,11 @@ export function AskNervaPanel() {
           </div>
         </Card>
 
-        <Card className="p-4">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
-            Financial context
+        <Card className="p-5">
+          <p className="mb-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+            Live context
           </p>
-          <div className="space-y-2.5 text-sm">
+          <div className="space-y-3 text-[13px]">
             <ContextRow label="Health score" value="82 / 100" />
             <ContextRow label="Close progress" value="87%" />
             <ContextRow label="Cash runway" value="7.8 months" />
@@ -180,9 +183,9 @@ export function AskNervaPanel() {
 
 function ContextRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex items-center justify-between gap-3">
       <span className="text-muted">{label}</span>
-      <span className="font-medium text-ink">{value}</span>
+      <span className="font-semibold tabular-nums tracking-[-0.01em] text-ink">{value}</span>
     </div>
   )
 }

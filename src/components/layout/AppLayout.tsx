@@ -14,12 +14,12 @@ export function AppLayout() {
   }, [language])
 
   return (
-    <div className="flex min-h-screen bg-surface">
+    <div className="flex min-h-screen workspace-bg">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar />
-        <main className="flex-1 overflow-x-hidden p-4 md:p-6 lg:p-8">
-          <div className="mx-auto max-w-7xl animate-fade-in">
+        <main className="flex-1 overflow-x-hidden px-4 py-6 md:px-7 md:py-8 lg:px-10 lg:py-9">
+          <div className="mx-auto max-w-[1180px] animate-fade-in">
             <Outlet />
           </div>
         </main>

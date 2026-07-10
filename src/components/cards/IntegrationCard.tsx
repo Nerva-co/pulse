@@ -55,13 +55,15 @@ export function IntegrationCard({ integration, className }: IntegrationCardProps
     <>
       <Card className={cn('flex flex-col p-5', className)} hover>
         <div className="mb-4 flex items-start justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface">
-            <Icon className="h-5 w-5 text-ink" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface ring-1 ring-black/[0.04]">
+            <Icon className="h-[18px] w-[18px] text-ink" strokeWidth={1.75} />
           </div>
           <StatusBadge status={integration.status} />
         </div>
-        <h4 className="text-sm font-semibold text-ink">{integration.name}</h4>
-        <p className="mt-1 text-xs leading-relaxed text-muted">{integration.description}</p>
+        <h4 className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+          {integration.name}
+        </h4>
+        <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{integration.description}</p>
 
         {integration.lastSync && (
           <p className="mt-3 text-xs text-muted">

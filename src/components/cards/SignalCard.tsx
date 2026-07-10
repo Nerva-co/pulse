@@ -25,48 +25,59 @@ export function SignalCard({ signal, className }: SignalCardProps) {
   const { pushToast } = useApp()
   const Icon = categoryIcons[signal.category] ?? Radio
 
+  const accent =
+    signal.severity === 'critical'
+      ? 'from-signal/80'
+      : signal.severity === 'opportunity'
+        ? 'from-calm/70'
+        : signal.severity === 'healthy'
+          ? 'from-healthy/70'
+          : 'from-warning/70'
+
   return (
-    <Card className={cn('flex flex-col p-5', className)}>
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <Card className={cn('relative flex flex-col overflow-hidden p-5', className)}>
+      <div className={cn('absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent', accent)} />
+      <div className="mb-5 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface">
-            <Icon className="h-5 w-5 text-ink" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface ring-1 ring-black/[0.04]">
+            <Icon className="h-[18px] w-[18px] text-ink" strokeWidth={1.75} />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted">
-              {signal.category}
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              {signal.category} signal
             </p>
-            <h4 className="text-sm font-semibold text-ink">{signal.title}</h4>
+            <h4 className="mt-0.5 font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+              {signal.title}
+            </h4>
           </div>
         </div>
         <StatusBadge status={signal.severity} />
       </div>
 
-      <p className="text-sm font-medium leading-relaxed text-ink">{signal.summary}</p>
+      <p className="text-[14px] font-medium leading-relaxed tracking-[-0.01em] text-ink">
+        {signal.summary}
+      </p>
 
-      <div className="mt-4">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
+      <div className="mt-5">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
           Main drivers
         </p>
-        <ul className="space-y-1.5">
+        <ul className="space-y-2">
           {signal.drivers.map((d) => (
-            <li key={d} className="flex gap-2 text-sm text-muted">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-nerva" />
+            <li key={d} className="flex gap-2.5 text-[13px] leading-snug text-muted">
+              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-nerva" />
               {d}
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-auto pt-5">
-        <p className="mb-3 text-sm text-ink">
-          <span className="font-medium">Recommended action: </span>
+      <div className="mt-auto pt-6">
+        <p className="mb-3.5 text-[13px] leading-relaxed text-ink">
+          <span className="font-semibold">Recommended action · </span>
           <span className="text-muted">{signal.recommendedAction}</span>
         </p>
-        <Button
-          size="sm"
-          onClick={() => pushToast(`${signal.actionLabel} started.`, 'info')}
-        >
+        <Button size="sm" onClick={() => pushToast(`${signal.actionLabel} started.`, 'info')}>
           {signal.actionLabel}
         </Button>
       </div>

@@ -72,7 +72,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
     setPulseCheckedAt(now)
     setPulseChecking(false)
-    pushToast('Pulse check complete. Financial nervous system refreshed.', 'success')
+    pushToast('Pulse check complete. Nervous system refreshed.', 'success')
   }, [pushToast])
 
   const approveException = useCallback(

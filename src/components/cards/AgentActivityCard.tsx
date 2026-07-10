@@ -1,6 +1,5 @@
 import { Card, CardHeader } from '@/components/ui/Card'
 import type { AgentActivity } from '@/types'
-import { Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface AgentActivityCardProps {
@@ -10,30 +9,35 @@ interface AgentActivityCardProps {
 
 export function AgentActivityCard({ activities, className }: AgentActivityCardProps) {
   return (
-    <Card className={cn('p-6', className)}>
+    <Card className={cn('relative overflow-hidden p-6 md:p-7', className)}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-nerva/40 to-transparent" />
       <CardHeader
         title="What Nerva did this month"
-        subtitle="Agent activity across your financial nervous system."
+        subtitle="Signals sensed, workflows executed, exceptions escalated."
         action={
-          <div className="flex items-center gap-1.5 rounded-full bg-nerva/10 px-2.5 py-1 text-xs font-semibold text-nerva">
+          <div className="flex items-center gap-1.5 rounded-full bg-nerva/8 px-2.5 py-1 text-[11px] font-semibold text-nerva ring-1 ring-nerva/15">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-nerva opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-nerva" />
             </span>
-            Active
+            Agent live
           </div>
         }
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        {activities.map((a) => (
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {activities.map((a, i) => (
           <div
             key={a.id}
-            className="flex items-start gap-3 rounded-xl border border-border-soft bg-surface/60 px-3.5 py-3"
+            className="group flex items-start gap-3.5 rounded-2xl border border-transparent bg-surface/70 px-3.5 py-3.5 transition-colors hover:border-border hover:bg-white"
           >
-            <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-nerva" />
+            <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-nerva/10 text-[10px] font-bold tabular-nums text-nerva">
+              {String(i + 1).padStart(2, '0')}
+            </div>
             <div>
-              <p className="text-sm font-semibold text-ink">{a.value}</p>
-              <p className="text-xs text-muted">{a.label}</p>
+              <p className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
+                {a.value}
+              </p>
+              <p className="mt-0.5 text-[12px] leading-snug text-muted">{a.label}</p>
             </div>
           </div>
         ))}

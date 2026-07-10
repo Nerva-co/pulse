@@ -13,8 +13,9 @@ export function Card({ children, className, onClick, hover }: CardProps) {
     <div
       onClick={onClick}
       className={cn(
-        'rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]',
-        hover && 'transition-all duration-200 hover:shadow-[var(--shadow-card)] hover:border-zinc-300 cursor-pointer',
+        'rounded-[22px] border border-border bg-card shadow-[var(--shadow-soft)]',
+        hover &&
+          'transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] hover:border-black/10 cursor-pointer',
         onClick && 'cursor-pointer',
         className,
       )}
@@ -36,10 +37,14 @@ export function CardHeader({
   className?: string
 }) {
   return (
-    <div className={cn('flex items-start justify-between gap-4 mb-4', className)}>
+    <div className={cn('mb-5 flex items-start justify-between gap-4', className)}>
       <div>
-        <h3 className="text-[15px] font-semibold text-ink tracking-tight">{title}</h3>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+        <h3 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
+          {title}
+        </h3>
+        {subtitle && (
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{subtitle}</p>
+        )}
       </div>
       {action}
     </div>

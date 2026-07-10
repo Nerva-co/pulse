@@ -12,16 +12,17 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { NeuralMark } from '@/components/nerva/NeuralMark'
 
 const navItems = [
-  { to: '/', label: 'Pulse', icon: Activity },
-  { to: '/close', label: 'Close', icon: CalendarCheck2 },
-  { to: '/signals', label: 'Signals', icon: Radio },
-  { to: '/actions', label: 'Actions', icon: Workflow },
-  { to: '/reports', label: 'Reports', icon: FileBarChart2 },
-  { to: '/ask', label: 'Ask Nerva', icon: Brain },
-  { to: '/connect', label: 'Connect', icon: Link2 },
-  { to: '/command', label: 'Command Center', icon: LayoutDashboard },
+  { to: '/', label: 'Pulse', icon: Activity, hint: 'Health' },
+  { to: '/close', label: 'Close', icon: CalendarCheck2, hint: 'Control' },
+  { to: '/signals', label: 'Signals', icon: Radio, hint: 'Sense' },
+  { to: '/actions', label: 'Actions', icon: Workflow, hint: 'Act' },
+  { to: '/reports', label: 'Reports', icon: FileBarChart2, hint: 'Recall' },
+  { to: '/ask', label: 'Ask Nerva', icon: Brain, hint: 'Reason' },
+  { to: '/connect', label: 'Connect', icon: Link2, hint: 'Organs' },
+  { to: '/command', label: 'Command Center', icon: LayoutDashboard, hint: 'Cockpit' },
 ]
 
 export function Sidebar() {
@@ -31,37 +32,44 @@ export function Sidebar() {
     <>
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-ink/50 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-ink text-white transition-transform duration-300 lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col sidebar-neural text-white transition-transform duration-300 lg:static lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="flex items-center justify-between px-5 py-5">
+        <div className="flex items-center justify-between px-5 py-6">
           <div className="flex items-center gap-3">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-nerva">
-              <span className="absolute h-2 w-2 rounded-full bg-white" />
-              <span className="absolute h-5 w-5 rounded-full border border-white/50" />
-            </div>
+            <NeuralMark glowing />
             <div>
-              <p className="text-sm font-semibold tracking-tight">Nerva OS</p>
-              <p className="text-[10px] text-zinc-400">Financial Nervous System</p>
+              <p className="font-display text-[15px] font-semibold tracking-[-0.03em]">
+                Nerva OS
+              </p>
+              <p className="mt-0.5 text-[10px] font-medium tracking-[0.04em] text-zinc-500">
+                Financial Nervous System
+              </p>
             </div>
           </div>
           <button
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
+            className="rounded-xl p-1.5 text-zinc-500 hover:bg-white/8 hover:text-white lg:hidden cursor-pointer"
             onClick={() => setSidebarOpen(false)}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-0.5 px-3 py-2">
+        <div className="px-5 pb-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
+            Navigate
+          </p>
+        </div>
+
+        <nav className="flex-1 space-y-0.5 px-3">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -70,43 +78,65 @@ export function Sidebar() {
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                  'group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                   isActive
-                    ? 'bg-white/10 text-white'
-                    : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100',
+                    ? 'bg-white/[0.1] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]'
+                    : 'text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200',
                 )
               }
             >
-              <item.icon className="h-4 w-4 shrink-0" />
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={cn(
+                      'h-4 w-4 shrink-0 transition-colors',
+                      isActive ? 'text-nerva' : 'text-zinc-600 group-hover:text-zinc-400',
+                    )}
+                    strokeWidth={1.75}
+                  />
+                  <span className="flex-1 tracking-[-0.01em]">{item.label}</span>
+                  <span
+                    className={cn(
+                      'text-[9px] font-semibold uppercase tracking-[0.12em]',
+                      isActive ? 'text-nerva/70' : 'text-transparent group-hover:text-zinc-700',
+                    )}
+                  >
+                    {item.hint}
+                  </span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="border-t border-white/10 p-4">
-          <div className="rounded-2xl bg-white/5 p-3.5">
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                Context
+        <div className="p-4">
+          <div className="rounded-[20px] border border-white/[0.06] bg-white/[0.04] p-4 backdrop-blur-sm">
+            <div className="mb-3.5 flex items-center justify-between">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-600">
+                Living context
               </p>
               <div className="flex items-center gap-1.5 text-[10px] font-semibold text-nerva">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-nerva opacity-60" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-nerva" />
                 </span>
-                AI active
+                Sensing
               </div>
             </div>
-            <p className="text-sm font-semibold text-white">{client.name}</p>
-            <p className="mt-0.5 text-xs text-zinc-400">{period}</p>
-            <div className="mt-3">
-              <div className="mb-1 flex items-center justify-between text-[11px]">
-                <span className="text-zinc-400">Close status</span>
-                <span className="font-semibold text-white">{client.closeProgress}%</span>
+            <p className="font-display text-sm font-semibold tracking-[-0.02em] text-white">
+              {client.name}
+            </p>
+            <p className="mt-0.5 text-xs text-zinc-500">{period}</p>
+            <div className="mt-4">
+              <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                <span className="text-zinc-500">Close control</span>
+                <span className="font-semibold tabular-nums text-white">
+                  {client.closeProgress}%
+                </span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div className="h-1 overflow-hidden rounded-full bg-white/[0.08]">
                 <div
-                  className="h-full rounded-full bg-nerva"
+                  className="h-full rounded-full bg-gradient-to-r from-nerva-deep to-nerva"
                   style={{ width: `${client.closeProgress}%` }}
                 />
               </div>

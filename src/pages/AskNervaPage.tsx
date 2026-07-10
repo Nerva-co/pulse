@@ -1,19 +1,14 @@
 import { AskNervaPanel } from '@/components/nerva/AskNervaPanel'
+import { PageHeader } from '@/components/nerva/PageHeader'
 
 export function AskNervaPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-nerva">
-          Nerva Brain
-        </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-          Ask Nerva
-        </h1>
-        <p className="mt-1.5 text-sm text-muted">
-          Analytical answers grounded in your financial events, signals, and close state.
-        </p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Nerva Brain"
+        title="Ask Nerva"
+        description="Analytical answers grounded in your financial events, signals, and close state — not conversational filler."
+      />
 
       <AskNervaPanel />
     </div>

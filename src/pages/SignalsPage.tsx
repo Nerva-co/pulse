@@ -1,4 +1,5 @@
 import { SignalCard } from '@/components/cards/SignalCard'
+import { PageHeader } from '@/components/nerva/PageHeader'
 import { signals } from '@/data/mockData'
 
 export function SignalsPage() {
@@ -7,33 +8,27 @@ export function SignalsPage() {
   const opportunity = signals.filter((s) => s.severity === 'opportunity').length
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-nerva">
-            Business Signals
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-            Nerva Signals
-          </h1>
-          <p className="mt-1.5 text-sm text-muted">
-            Nerva detected 7 signals in your business.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-full bg-signal/10 px-3 py-1 font-semibold text-signal">
-            {critical} Critical
-          </span>
-          <span className="rounded-full bg-warning/10 px-3 py-1 font-semibold text-warning">
-            {attention} Attention
-          </span>
-          <span className="rounded-full bg-calm/10 px-3 py-1 font-semibold text-calm">
-            {opportunity} Opportunity
-          </span>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Business Signals"
+        title="Nerva Signals"
+        description="Nerva detected 7 signals in your business — patterns that need action, not just observation."
+        action={
+          <div className="flex flex-wrap gap-2 text-[11px]">
+            <span className="rounded-full bg-signal/10 px-3 py-1.5 font-semibold text-signal ring-1 ring-signal/15">
+              {critical} Critical
+            </span>
+            <span className="rounded-full bg-warning/10 px-3 py-1.5 font-semibold text-warning ring-1 ring-warning/15">
+              {attention} Attention
+            </span>
+            <span className="rounded-full bg-calm/10 px-3 py-1.5 font-semibold text-calm ring-1 ring-calm/15">
+              {opportunity} Opportunity
+            </span>
+          </div>
+        }
+      />
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="animate-stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {signals.map((signal) => (
           <SignalCard key={signal.id} signal={signal} />
         ))}

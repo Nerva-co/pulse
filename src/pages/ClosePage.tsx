@@ -1,5 +1,6 @@
 import { CloseTaskRow } from '@/components/nerva/CloseTaskRow'
 import { MetricCard } from '@/components/cards/MetricCard'
+import { PageHeader } from '@/components/nerva/PageHeader'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { StatusBadge, RiskBadge } from '@/components/ui/StatusBadge'
 import { closeTasks, complianceControls } from '@/data/mockData'
@@ -17,20 +18,14 @@ export function ClosePage() {
     }).length
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-nerva">
-          Nerva Close
-        </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-          Nerva Close
-        </h1>
-        <p className="mt-1.5 text-sm text-muted">
-          AI-powered monthly close for Saudi businesses.
-        </p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Nerva Close"
+        title="Monthly Close Control"
+        description="AI-powered monthly close for Saudi businesses. Nerva executes the workflow. Humans review judgment."
+      />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="animate-stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <MetricCard label="Client" value={client.name} />
         <MetricCard label="Period" value={period.split(' ')[0]} />
         <MetricCard
@@ -41,14 +36,14 @@ export function ClosePage() {
         />
         <MetricCard label="AI confidence" value={`${client.aiConfidence}%`} icon={Bot} tone="success" />
         <MetricCard label="Est. completion" value="2 days" icon={Clock} />
-        <MetricCard label="Professional review" value="3 items" icon={ShieldAlert} tone="warning" />
+        <MetricCard label="Human review" value="3 items" icon={ShieldAlert} tone="warning" />
       </div>
 
       <Card className="overflow-hidden">
-        <div className="border-b border-border px-5 py-4">
+        <div className="border-b border-border px-6 py-5">
           <CardHeader
-            title="Close Workflow Checklist"
-            subtitle="Nerva executes first. Humans review exceptions and judgment areas."
+            title="Close Workflow"
+            subtitle="Eighteen control points. Nerva clears what it can. Exceptions rise to you."
             className="mb-0"
           />
         </div>
@@ -59,26 +54,30 @@ export function ClosePage() {
         </div>
       </Card>
 
-      <div>
-        <div className="mb-3">
-          <h2 className="text-sm font-semibold text-ink">Saudi Compliance Controls</h2>
-          <p className="mt-1 text-sm text-muted">
+      <section>
+        <div className="mb-4">
+          <h2 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
+            Saudi Compliance Controls
+          </h2>
+          <p className="mt-1 text-[13px] text-muted">
             Native checks for ZATCA, GOSI, Mudad, Qiwa, and related party exposure.
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="animate-stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {complianceControls.map((control) => (
             <Card key={control.id} className="p-4" hover>
               <div className="mb-3 flex items-start justify-between gap-2">
                 <StatusBadge status={control.status} />
                 <RiskBadge risk={control.risk} />
               </div>
-              <h4 className="text-sm font-semibold text-ink leading-snug">{control.name}</h4>
-              <p className="mt-2 text-xs leading-relaxed text-muted">{control.summary}</p>
+              <h4 className="font-display text-sm font-semibold leading-snug tracking-[-0.02em] text-ink">
+                {control.name}
+              </h4>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted">{control.summary}</p>
             </Card>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   )
 }

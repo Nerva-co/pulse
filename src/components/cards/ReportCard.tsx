@@ -49,12 +49,14 @@ export function ReportCard({ report, className }: ReportCardProps) {
     <Card className={cn('flex flex-col p-5', className)}>
       <div className="mb-4 flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface">
-            <Icon className="h-5 w-5 text-ink" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface ring-1 ring-black/[0.04]">
+            <Icon className="h-[18px] w-[18px] text-ink" strokeWidth={1.75} />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-ink">{report.name}</h4>
-            <p className="text-xs text-muted">{report.lastGenerated}</p>
+            <h4 className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+              {report.name}
+            </h4>
+            <p className="mt-0.5 text-[11px] text-muted">{report.lastGenerated}</p>
           </div>
         </div>
         <StatusBadge
@@ -67,7 +69,7 @@ export function ReportCard({ report, className }: ReportCardProps) {
         <MiniChart type={report.chartType} name={report.name} />
       </div>
 
-      <p className="mb-5 flex-1 text-sm leading-relaxed text-muted">{report.insight}</p>
+      <p className="mb-5 flex-1 text-[13px] leading-relaxed text-muted">{report.insight}</p>
 
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="secondary" onClick={() => pushToast(`Opening ${report.name}…`, 'info')}>

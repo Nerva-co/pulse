@@ -21,19 +21,24 @@ export function CloseTaskRow({ task, index }: CloseTaskRowProps) {
     <div className="border-b border-border-soft last:border-0">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-surface/80 cursor-pointer"
+        className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-surface/70 cursor-pointer"
       >
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-surface text-[11px] font-semibold text-muted">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface text-[11px] font-bold tabular-nums text-muted ring-1 ring-black/[0.04]">
           {index + 1}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className={cn('text-sm font-medium', isCompleted ? 'text-muted' : 'text-ink')}>
+            <p
+              className={cn(
+                'text-sm font-semibold tracking-[-0.01em]',
+                isCompleted ? 'text-muted' : 'text-ink',
+              )}
+            >
               {task.name}
             </p>
             <StatusBadge status={displayStatus} />
           </div>
-          <p className="mt-0.5 truncate text-xs text-muted">{task.summary}</p>
+          <p className="mt-0.5 truncate text-[12px] text-muted">{task.summary}</p>
         </div>
         <div className="hidden items-center gap-4 text-xs text-muted md:flex">
           <span className="flex items-center gap-1">
